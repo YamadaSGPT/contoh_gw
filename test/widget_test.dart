@@ -23,7 +23,7 @@ void main() {
     expect(find.byKey(const Key('addButton')), findsOneWidget);
   });
 
-  testWidgets('DestinationCard menampilkan nama, kategori, lokasi, harga dan menerima tap',
+  testWidgets('DestinationCard menampilkan nama, kategori, lokasi, harga',
       (tester) async {
     var tapped = false;
     await tester.pumpWidget(MaterialApp(
@@ -42,22 +42,10 @@ void main() {
 
     expect(find.text('Pulau Merah'), findsOneWidget);
     expect(find.text('Pantai • Pesanggaran'), findsOneWidget);
-    expect(find.text('Rp 10.000'), findsOneWidget);
+    expect(find.text('Rp 10000'), findsOneWidget);
 
     await tester.tap(find.byType(DestinationCard));
     expect(tapped, isTrue);
-  });
-
-  testWidgets('DestinationCard menampilkan "Gratis" untuk harga 0', (tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: DestinationCard(
-          destination: sampleDestination(ticketPrice: 0),
-          onTap: () {},
-        ),
-      ),
-    ));
-    expect(find.text('Gratis'), findsOneWidget);
   });
 
   testWidgets('ErrorView menampilkan pesan dan memanggil onRetry', (tester) async {

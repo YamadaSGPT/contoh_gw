@@ -138,15 +138,13 @@ class DestinationViewModel extends ChangeNotifier {
   }
 
   DestinationModel _normalize(DestinationModel d) {
-    final image = d.imageUrl?.trim();
     return DestinationModel(
       id: d.id,
       name: d.name.trim(),
       category: d.category,
       location: d.location,
       ticketPrice: d.ticketPrice,
-      description: d.description.trim(),
-      imageUrl: (image == null || image.isEmpty) ? null : image,
+      description: d.description.trim()
     );
   }
 

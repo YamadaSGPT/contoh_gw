@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../viewmodels/destination_viewmodel.dart';
-import '../widgets/destination_image.dart';
 import 'form_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -66,14 +65,6 @@ class DetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Center(
-              child: DestinationImage(
-                category: d.category,
-                imageUrl: d.imageUrl,
-                size: 160,
-              ),
-            ),
-            const SizedBox(height: 16),
             Text(d.name,
                 key: const Key('detailName'),
                 style: theme.textTheme.headlineSmall
@@ -88,7 +79,7 @@ class DetailScreen extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.confirmation_number),
               title: const Text('Harga tiket'),
-              subtitle: Text('Rp ${d.ticketPrice.toStringAsFixed(0)}'),
+              subtitle: Text('Rp ${d.ticketPrice}'),
             ),
             const Divider(),
             Text('Deskripsi', style: theme.textTheme.titleMedium),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../models/destination_model.dart';
-import 'destination_image.dart';
+import 'category_icon.dart';
 
 class DestinationCard extends StatelessWidget {
   const DestinationCard({super.key, required this.destination, required this.onTap});
@@ -21,9 +21,10 @@ class DestinationCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              DestinationImage(
-                category: destination.category,
-                imageUrl: destination.imageUrl,
+              CircleAvatar(
+                backgroundColor: theme.colorScheme.primaryContainer,
+                foregroundColor: theme.colorScheme.onPrimaryContainer,
+                child: Icon(categoryIcon(destination.category)),
               ),
               const SizedBox(width: 12),
               Expanded(

@@ -22,7 +22,6 @@ void main() {
         'image_url': null,
       });
       expect(model.ticketPrice, 100000);
-      expect(model.imageUrl, isNull);
     });
 
     test('copyWith hanya mengubah field yang diberikan', () {

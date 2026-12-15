@@ -20,7 +20,6 @@ class _FormScreenState extends State<FormScreen> {
   late final TextEditingController _nameCtrl;
   late final TextEditingController _priceCtrl;
   late final TextEditingController _descCtrl;
-  late final TextEditingController _imageCtrl;
   String? _category;
   String? _location;
 
@@ -33,7 +32,6 @@ class _FormScreenState extends State<FormScreen> {
     _nameCtrl = TextEditingController(text: d?.name ?? '');
     _priceCtrl = TextEditingController(text: d == null ? '' : '${d.ticketPrice}');
     _descCtrl = TextEditingController(text: d?.description ?? '');
-    _imageCtrl = TextEditingController(text: d?.imageUrl ?? '');
     _category = DestinationOptions.categories.contains(d?.category) ? d?.category : null;
     _location = DestinationOptions.locations.contains(d?.location) ? d?.location : null;
   }
@@ -43,7 +41,6 @@ class _FormScreenState extends State<FormScreen> {
     _nameCtrl.dispose();
     _priceCtrl.dispose();
     _descCtrl.dispose();
-    _imageCtrl.dispose();
     super.dispose();
   }
 
@@ -66,7 +63,6 @@ class _FormScreenState extends State<FormScreen> {
       location: _location!,
       ticketPrice: int.parse(_priceCtrl.text.trim()),
       description: _descCtrl.text,
-      imageUrl: _imageCtrl.text,
     );
 
     final ok = _isEdit ? await vm.updateDestination(model) : await vm.addDestination(model);
@@ -145,14 +141,6 @@ class _FormScreenState extends State<FormScreen> {
                 maxLines: 4,
                 decoration: const InputDecoration(
                     labelText: 'Deskripsi', border: OutlineInputBorder()),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                key: const Key('imageField'),
-                controller: _imageCtrl,
-                keyboardType: TextInputType.url,
-                decoration: const InputDecoration(
-                    labelText: 'URL gambar (opsional)', border: OutlineInputBorder()),
               ),
               const SizedBox(height: 24),
               FilledButton.icon(

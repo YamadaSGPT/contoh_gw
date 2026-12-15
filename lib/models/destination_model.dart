@@ -6,7 +6,6 @@ class DestinationModel {
   final String location;
   final int ticketPrice;
   final String description;
-  final String? imageUrl;
 
   const DestinationModel({
     this.id,
@@ -15,7 +14,6 @@ class DestinationModel {
     required this.location,
     required this.ticketPrice,
     this.description = '',
-    this.imageUrl,
   });
 
   factory DestinationModel.fromMap(Map<String, Object?> map) {
@@ -26,7 +24,6 @@ class DestinationModel {
       location: (map['location'] as String?) ?? '',
       ticketPrice: (map['ticket_price'] as num?)?.toInt() ?? 0,
       description: (map['description'] as String?) ?? '',
-      imageUrl: map['image_url'] as String?,
     );
   }
 
@@ -38,7 +35,6 @@ class DestinationModel {
       'location': location,
       'ticket_price': ticketPrice,
       'description': description,
-      'image_url': imageUrl,
     };
   }
 
@@ -49,7 +45,6 @@ class DestinationModel {
     String? location,
     int? ticketPrice,
     String? description,
-    String? imageUrl,
   }) {
     return DestinationModel(
       id: id ?? this.id,
@@ -58,7 +53,6 @@ class DestinationModel {
       location: location ?? this.location,
       ticketPrice: ticketPrice ?? this.ticketPrice,
       description: description ?? this.description,
-      imageUrl: imageUrl ?? this.imageUrl,
     );
   }
 
@@ -71,12 +65,11 @@ class DestinationModel {
           other.category == category &&
           other.location == location &&
           other.ticketPrice == ticketPrice &&
-          other.description == description &&
-          other.imageUrl == imageUrl;
+          other.description == description;
 
   @override
-  int get hashCode => Object.hash(
-      id, name, category, location, ticketPrice, description, imageUrl);
+  int get hashCode =>
+      Object.hash(id, name, category, location, ticketPrice, description);
 
   @override
   String toString() => 'DestinationModel(id: $id, name: $name, '

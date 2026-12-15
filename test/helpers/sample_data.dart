@@ -16,6 +16,5 @@ DestinationModel sampleDestination({
     location: location,
     ticketPrice: ticketPrice,
     description: description,
-    imageUrl: imageUrl,
   );
 }

@@ -110,7 +110,6 @@ void main() {
       expect(ok, isTrue);
       expect(vm.state, ViewState.success);
       expect(vm.destinations.single.name, 'Pantai Boom');
-      expect(vm.destinations.single.imageUrl, isNull);
       expect(vm.destinations.single.id, isNotNull);
     });
 
