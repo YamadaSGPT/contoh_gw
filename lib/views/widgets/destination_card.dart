@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../models/destination_model.dart';
 import 'destination_image.dart';
-import 'price_format.dart';
 
 class DestinationCard extends StatelessWidget {
   const DestinationCard({super.key, required this.destination, required this.onTap});
@@ -38,7 +37,7 @@ class DestinationCard extends StatelessWidget {
                     Text('${destination.category} • ${destination.location}',
                         style: theme.textTheme.bodySmall),
                     const SizedBox(height: 4),
-                    Text(formatRupiah(destination.ticketPrice),
+                    Text('Rp ${destination.ticketPrice.toStringAsFixed(0)}',
                         style: theme.textTheme.bodyMedium
                             ?.copyWith(color: theme.colorScheme.primary)),
                   ],

@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../viewmodels/destination_viewmodel.dart';
 import '../widgets/destination_image.dart';
-import '../widgets/price_format.dart';
 import 'form_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -89,7 +88,7 @@ class DetailScreen extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.confirmation_number),
               title: const Text('Harga tiket'),
-              subtitle: Text(formatRupiah(d.ticketPrice)),
+              subtitle: Text('Rp ${d.ticketPrice.toStringAsFixed(0)}'),
             ),
             const Divider(),
             Text('Deskripsi', style: theme.textTheme.titleMedium),

@@ -29,9 +29,9 @@ class SqfliteDestinationRepository implements DestinationRepository {
   @override
   Future<DestinationModel> update(DestinationModel destination) async {
     final id = destination.id;
-    if (id == null) throw DestinationNotFoundException(null);
+    if (id == null) throw const DestinationNotFoundException(null);
     final affected = await _dataSource.update(destination.toMap());
-    if (affected == 0) throw DestinationNotFoundException(id);
+    if (affected == 0) throw const DestinationNotFoundException(null);
     return destination;
   }
 

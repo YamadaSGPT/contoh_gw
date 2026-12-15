@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../viewmodels/destination_viewmodel.dart';
 import '../widgets/destination_card.dart';
-import '../widgets/price_format.dart';
 import '../widgets/state_views.dart';
 import 'detail_screen.dart';
 import 'form_screen.dart';
@@ -66,8 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                   child: Text(
-                    '${vm.totalCount} destinasi • rata-rata tiket '
-                    '${formatRupiah(vm.averagePrice)}',
+                    '${vm.totalCount} destinasi',
                     key: const Key('summaryText'),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
